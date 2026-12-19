@@ -13,6 +13,9 @@ Um widget leve para a área de trabalho do Windows que mostra a bateria dos seus
 
 ## Instalação
 
+Requisitos: Windows 10 ou 11 de 64 bits.
+
+
 1. Baixe o `BatteryWidget-Setup-<versão>.exe` em [Releases](../../releases/latest).
 2. Execute o instalador. Ele não pede administrador e instala só para o seu usuário.
 3. Se quiser, marque **Iniciar com o Windows** durante a instalação.
@@ -46,6 +49,8 @@ As configurações ficam em `%APPDATA%\BatteryWidget\settings.ini`.
 | **Redragon H510 Zeus Pro** pelo dongle (`040B:0897`) | Só conectado ou carregando pelo cabo, porque o dongle não informa o nível |
 
 Aparelhos com fio e sem bateria não aparecem.
+
+![Ícones por tipo de aparelho (exemplo com aparelhos simulados)](docs/exemplo-todos-os-tipos.png)
 
 ### Por que meu aparelho não aparece com nível?
 
