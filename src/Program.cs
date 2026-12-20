@@ -9,7 +9,7 @@ using System.Windows.Threading;
 using Forms = System.Windows.Forms;
 
 [assembly: System.Reflection.AssemblyTitle("Battery Widget")]
-[assembly: System.Reflection.AssemblyVersion("0.4.0.0")]
+[assembly: System.Reflection.AssemblyVersion("0.4.1.0")]
 
 namespace BatteryWidget
 {
@@ -46,6 +46,7 @@ namespace BatteryWidget
         static void CreateWindow()
         {
             window = new MainWindow();
+            window.RefreshRequested += delegate { refresh.Set(); };
             if (lastDevices != null) window.Update(lastDevices, lastTime);
             // Se o Explorer reiniciar, o Windows destroi a janela junto com a area de trabalho: recria.
             window.Closed += delegate

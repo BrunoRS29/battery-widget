@@ -29,6 +29,7 @@ Se preferir não instalar, baixe o `BatteryWidget-portable-<versão>.zip`, extra
 - **Onde fica:** o widget aparece no canto superior direito e fica *atrás* das janelas, como um widget de verdade. Use **Win + D** para ver a área de trabalho.
 - **Mover:** arraste o cartão. A posição fica salva.
 - **Detalhes:** passe o mouse sobre um aparelho para ver o modo de conexão e a hora da última leitura.
+- **Atualizar na hora:** passe o mouse sobre o widget e clique na seta circular no canto superior direito.
 - **Renomear ou ocultar:** clique com o botão direito em um aparelho.
 - **Menu da bandeja:** o ícone de bateria perto do relógio tem as opções:
   - **Atualizar agora**

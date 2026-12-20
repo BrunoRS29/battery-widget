@@ -41,7 +41,14 @@ namespace BatteryWidget
             FontSize = 9.5, Foreground = Muted, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Bottom,
             Margin = new Thickness(0, 0, 0, 4), Opacity = 0, IsHitTestVisible = false
         };
+        readonly RefreshButton refresh = new RefreshButton
+        {
+            HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top,
+            Margin = new Thickness(0, 3, 3, 0), Opacity = 0
+        };
         List<DeviceInfo> devices = new List<DeviceInfo>();
+
+        public event Action RefreshRequested;
 
         public MainWindow()
         {
@@ -75,11 +82,18 @@ namespace BatteryWidget
             card.Children.Add(back);
             card.Children.Add(content);
             card.Children.Add(updated);
+            card.Children.Add(refresh);
             card.MouseLeftButtonDown += OnDrag;
             // Sem isso o menu nao fecharia ao clicar fora: a janela normalmente nao recebe foco.
             card.PreviewMouseRightButtonDown += delegate { SetForegroundWindow(new WindowInteropHelper(this).Handle); };
-            card.MouseEnter += delegate { Fade(updated, 1, 180); };
-            card.MouseLeave += delegate { Fade(updated, 0, 250); };
+            card.MouseEnter += delegate { Fade(updated, 1, 180); Fade(refresh, 1, 180); };
+            card.MouseLeave += delegate { Fade(updated, 0, 250); Fade(refresh, 0, 250); };
+            refresh.Click += delegate
+            {
+                if (refresh.Busy || RefreshRequested == null) return;
+                refresh.Start();
+                RefreshRequested();
+            };
             Content = card;
 
             WindowStartupLocation = WindowStartupLocation.Manual;
@@ -147,6 +161,7 @@ namespace BatteryWidget
                 if (d.Online && d.Level.HasValue)
                     lastReadings[d.Id] = new LastReading { Level = d.Level.Value, Text = d.LevelText, Time = time };
             updated.Text = "atualizado " + time.ToString("HH:mm");
+            refresh.Stop();
             Render();
         }
 
