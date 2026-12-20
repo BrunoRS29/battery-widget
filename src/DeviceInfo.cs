@@ -37,7 +37,7 @@ namespace BatteryWidget
     public static class Naming
     {
         static readonly Regex Suffix = new Regex(
-            @"[\s\-_]*\b(dongle|receiver|2\.4\s?g(hz)?|wireless headset|usb gaming headset)\s*$",
+            @"[\s\-_]*\b(dongle|receiver|2\.4\s?g(hz)?|wireless (gaming )?headset|usb gaming headset)\s*$",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
         /// <summary>Tira do nome USB o que descreve o dongle, e nao o aparelho.</summary>

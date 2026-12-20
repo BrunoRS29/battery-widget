@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 
 namespace BatteryWidget
 {
-    /// <summary>Teclados com dongle SONiX que respondem a GET_DEVICE_INFO (AA 10). Unica fonte que escreve no aparelho.</summary>
+    /// <summary>Teclados com dongle SONiX que respondem a GET_DEVICE_INFO (AA 10). Envia so essa consulta.</summary>
     public sealed class AulaSonixSource : IBatterySource
     {
         struct Dongle { public int Vid, Pid; public string Fallback; }
