@@ -48,6 +48,7 @@ As configurações ficam em `%APPDATA%\BatteryWidget\settings.ini`.
 | **Controle de Xbox sem fio** | Nível aproximado (vazia, baixa, média, cheia) |
 | **Aula F75 HE** pelo dongle 2.4G (`0C45:FEFE`) | Nível em %, modo e carga |
 | **Corsair Virtuoso Wireless** pelo dongle (`1B1C:0A42`) | Nível em % e carga |
+| **Delux M900 Pro** pelo receptor 2.4G (`1D57:FA65`) | Nível em % e carga |
 | **Redragon H510 Zeus Pro** pelo dongle (`040B:0897`) | Só conectado ou carregando pelo cabo, porque o dongle não informa o nível |
 
 Aparelhos com fio e sem bateria não aparecem.

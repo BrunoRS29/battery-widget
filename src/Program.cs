@@ -9,7 +9,7 @@ using System.Windows.Threading;
 using Forms = System.Windows.Forms;
 
 [assembly: System.Reflection.AssemblyTitle("Battery Widget")]
-[assembly: System.Reflection.AssemblyVersion("0.4.1.0")]
+[assembly: System.Reflection.AssemblyVersion("0.5.0.0")]
 
 namespace BatteryWidget
 {
@@ -62,7 +62,7 @@ namespace BatteryWidget
         static void PollLoop()
         {
             // Em caso de aparelho repetido, a primeira fonte define nome e tipo.
-            var scanner = new Scanner(SourceTimeoutMs, new AulaSonixSource(), new CorsairBragiSource(), new WeltrendHeadsetSource(),
+            var scanner = new Scanner(SourceTimeoutMs, new AulaSonixSource(), new CorsairBragiSource(), new XentaSource(), new WeltrendHeadsetSource(),
                 new BluetoothSource(), new GenericHidBatterySource(), new XInputSource());
             while (true)
             {

@@ -21,6 +21,7 @@ namespace BatteryWidget
         [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
 
         const uint GENERIC_READ_WRITE = 0xC0000000;
+        const uint GENERIC_READ = 0x80000000;
         const uint FILE_SHARE_RW = 3, OPEN_EXISTING = 3, FILE_FLAG_OVERLAPPED = 0x40000000;
         const int ERROR_IO_PENDING = 997;
 
@@ -32,6 +33,14 @@ namespace BatteryWidget
         public static HidDevice Open(string path)
         {
             SafeFileHandle h = CreateFile(path, GENERIC_READ_WRITE, FILE_SHARE_RW, IntPtr.Zero, OPEN_EXISTING, FILE_FLAG_OVERLAPPED, IntPtr.Zero);
+            if (h.IsInvalid) { h.Dispose(); return null; }
+            return new HidDevice(h);
+        }
+
+        /// <summary>Sem acesso de escrita: para colecoes que so enviam dados.</summary>
+        public static HidDevice OpenReadOnly(string path)
+        {
+            SafeFileHandle h = CreateFile(path, GENERIC_READ, FILE_SHARE_RW, IntPtr.Zero, OPEN_EXISTING, FILE_FLAG_OVERLAPPED, IntPtr.Zero);
             if (h.IsInvalid) { h.Dispose(); return null; }
             return new HidDevice(h);
         }
